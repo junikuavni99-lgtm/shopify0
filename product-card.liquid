@@ -1,0 +1,31 @@
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Search</p>
+    <h1 class="h2">Find something</h1>
+    <form action="{{ routes.search_url }}" method="get" style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+      <input class="field" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search products" aria-label="Search">
+      <button class="btn" type="submit">Search</button>
+    </form>
+
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        <p class="lede">{{ search.results_count }} result(s) for &ldquo;{{ search.terms }}&rdquo;</p>
+        <div class="grid" style="margin-top:32px">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product: item %}
+            {%- else -%}
+              <a class="card" href="{{ item.url }}"><span class="card__title">{{ item.title }}</span></a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <p class="empty">No results found.</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Search" }
+{% endschema %}

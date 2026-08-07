@@ -1,0 +1,94 @@
+{%- assign current = product.selected_or_first_available_variant -%}
+<div class="wrap pdp" data-product-form>
+  <div data-gallery>
+    <div class="gallery__main">
+      {%- if product.featured_image -%}
+        <img data-gallery-main src="{{ product.featured_image | image_url: width: 1200 }}" alt="{{ product.title | escape }}" width="1200" height="1200">
+      {%- endif -%}
+    </div>
+    {%- if product.images.size > 1 -%}
+      <div class="gallery__thumbs">
+        {%- for image in product.images limit: 8 -%}
+          <button type="button" data-gallery-thumb data-src="{{ image | image_url: width: 1200 }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}">
+            <img src="{{ image | image_url: width: 160 }}" alt="{{ image.alt | escape }}" width="160" height="160" loading="lazy">
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div>
+    {%- if product.type != blank -%}<p class="eyebrow">{{ product.type }}</p>{%- endif -%}
+    <h1 class="h2">{{ product.title }}</h1>
+    <p class="price" data-price>{{ current.price | money }}</p>
+
+    <script type="application/json" data-variants>
+      [
+        {%- for v in product.variants -%}
+        {
+          "id": {{ v.id }},
+          "price": {{ v.price }},
+          "available": {{ v.available | json }},
+          "options": {{ v.options | json }}
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    </script>
+
+    <form action="{{ routes.cart_add_url }}" method="post" data-atc>
+      <input type="hidden" name="id" value="{{ current.id }}">
+
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <div class="opt">
+            <div class="opt__label">{{ option.name }}</div>
+            <div class="opt__values" data-opt="{{ forloop.index0 }}">
+              {%- for value in option.values -%}
+                <button type="button" class="chip" data-value="{{ value | escape }}" aria-checked="{% if option.selected_value == value %}true{% else %}false{% endif %}">{{ value }}</button>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endunless -%}
+
+      <div class="opt">
+        <div class="opt__label">Quantity</div>
+        <div class="qty">
+          <button type="button" data-qty-step="-1" aria-label="Decrease">&minus;</button>
+          <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantity">
+          <button type="button" data-qty-step="1" aria-label="Increase">+</button>
+        </div>
+      </div>
+
+      <p style="margin-top:28px">
+        <button class="btn btn--full" type="submit" {% unless current.available %}disabled{% endunless %}>
+          {% if current.available %}Add to cart{% else %}Sold out{% endif %}
+        </button>
+      </p>
+    </form>
+
+    <div class="acc">
+      <details open>
+        <summary>Description</summary>
+        <div class="acc__body rte">{{ product.description | default: 'No description yet.' }}</div>
+      </details>
+      <details>
+        <summary>Shipping &amp; returns</summary>
+        <div class="acc__body">{{ section.settings.shipping_text }}</div>
+      </details>
+      <details>
+        <summary>Reviews</summary>
+        <div class="acc__body">No reviews yet.</div>
+      </details>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "textarea", "id": "shipping_text", "label": "Shipping text", "default": "Orders leave the studio within 2 business days. Free shipping over 75. Returns accepted within 30 days in original condition." }
+  ]
+}
+{% endschema %}

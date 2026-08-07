@@ -1,0 +1,19 @@
+{%- assign card_variant = product.selected_or_first_available_variant -%}
+<article class="card reveal">
+  <a class="card__media" href="{{ product.url }}">
+    {%- if product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="800" height="800" loading="lazy">
+    {%- endif -%}
+    {%- unless product.available -%}<span class="badge-sold">Sold out</span>{%- endunless -%}
+  </a>
+  {%- if product.type != blank -%}<span class="card__type">{{ product.type }}</span>{%- endif -%}
+  <a class="card__title" href="{{ product.url }}">{{ product.title }}</a>
+  <span class="card__price">{{ product.price | money }}</span>
+  <form action="{{ routes.cart_add_url }}" method="post" data-atc>
+    <input type="hidden" name="id" value="{{ card_variant.id }}">
+    <input type="hidden" name="quantity" value="1">
+    <button class="btn btn--outline btn--full" type="submit" {% unless product.available %}disabled{% endunless %}>
+      {% if product.available %}Add to cart{% else %}Sold out{% endif %}
+    </button>
+  </form>
+</article>

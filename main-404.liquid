@@ -1,0 +1,43 @@
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Cart</p>
+    <h1 class="h2">Your cart</h1>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" novalidate style="margin-top:32px;max-width:760px">
+        {%- for item in cart.items -%}
+          <div class="line">
+            {%- if item.image -%}
+              <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.product.title | escape }}" width="200" height="200">
+            {%- else -%}<span></span>{%- endif -%}
+            <div>
+              <a class="line__title" href="{{ item.url }}">{{ item.product.title }}</a>
+              {%- unless item.variant.title == 'Default Title' -%}
+                <div class="line__meta">{{ item.variant.title }}</div>
+              {%- endunless -%}
+              <div class="line__row">
+                <input class="field" style="min-width:80px;max-width:90px" type="number" min="0" name="updates[]" value="{{ item.quantity }}" aria-label="Quantity">
+                <strong>{{ item.final_line_price | money }}</strong>
+              </div>
+              <a class="link-muted" href="{{ item.url_to_remove }}">Remove</a>
+            </div>
+          </div>
+        {%- endfor -%}
+
+        <div class="totals"><span>Subtotal</span><span>{{ cart.total_price | money }}</span></div>
+        <p class="line__meta">Taxes and shipping calculated at checkout.</p>
+        <p style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn--outline" type="submit" name="update">Update cart</button>
+          <button class="btn" type="submit" name="checkout">Checkout</button>
+        </p>
+      </form>
+    {%- else -%}
+      <p class="empty">Your cart is empty.</p>
+      <p><a class="btn" href="{{ routes.all_products_collection_url }}">Continue shopping</a></p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Cart" }
+{% endschema %}

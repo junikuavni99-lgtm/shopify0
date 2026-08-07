@@ -1,0 +1,47 @@
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="reveal">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1 class="h1">{{ section.settings.heading }}</h1>
+      <p class="lede">{{ section.settings.text }}</p>
+      <p style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="{{ routes.all_products_collection_url }}">Shop the collection</a>
+        <a class="btn btn--outline" href="{{ routes.collections_url }}">Browse categories</a>
+      </p>
+    </div>
+    <div class="hero__media reveal">
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 1400 }}" alt="{{ section.settings.heading | escape }}" width="1400" height="1050">
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="trust">
+      {%- assign items = section.settings.trust_items | split: '|' -%}
+      {%- for item in items -%}
+        {%- assign parts = item | split: '::' -%}
+        <div class="trust__item reveal">
+          <strong>{{ parts[0] }}</strong>
+          <span>{{ parts[1] }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Homepage hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Est. small batch" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Objects made slowly, kept for years." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "A tight collection of everyday pieces — pressed, folded and finished by hand in limited runs." },
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "textarea", "id": "trust_items", "label": "Trust badges (Title::Text separated by |)", "default": "Free shipping::On orders over 75|Made by hand::Small batch runs|30-day returns::No questions asked|Secure checkout::Powered by Shopify" }
+  ],
+  "presets": [{ "name": "Homepage hero" }]
+}
+{% endschema %}

@@ -1,0 +1,64 @@
+<section class="newsletter">
+  <div class="wrap center">
+    <p class="eyebrow">{{ section.settings.newsletter_eyebrow }}</p>
+    <h2 class="h2">{{ section.settings.newsletter_heading }}</h2>
+    <p class="lede mx-auto">{{ section.settings.newsletter_text }}</p>
+    {% form 'customer' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <input class="field" type="email" name="contact[email]" placeholder="you@example.com" required aria-label="Email">
+      <button class="btn" type="submit">Subscribe</button>
+      {%- if form.posted_successfully? -%}<p class="lede">Thanks for subscribing.</p>{%- endif -%}
+    {% endform %}
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="brand">{{ shop.name }}</p>
+        <p class="lede">{{ section.settings.footer_text }}</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="{{ routes.all_products_collection_url }}">All products</a></li>
+          <li><a href="{{ routes.collections_url }}">Collections</a></li>
+          <li><a href="{{ routes.search_url }}">Search</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="{{ routes.cart_url }}">Cart</a></li>
+          <li><a href="{{ routes.account_url }}">Account</a></li>
+          <li><a href="{{ routes.search_url }}">Shipping &amp; returns</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="{{ routes.root_url }}">Our story</a></li>
+          <li><a href="{{ routes.root_url }}blogs/news">Journal</a></li>
+          <li><a href="mailto:{{ shop.email }}">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</span>
+      <span>{{ shop.enabled_payment_types | payment_type_svg_tag: class: 'payment-icon' }}</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "newsletter_eyebrow", "label": "Eyebrow", "default": "Letters from the studio" },
+    { "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "Slow news, once a month" },
+    { "type": "textarea", "id": "newsletter_text", "label": "Text", "default": "New batches, restocks and quiet notes on how things are made." },
+    { "type": "textarea", "id": "footer_text", "label": "Footer text", "default": "Small-batch goods for slow mornings, made in limited runs." }
+  ]
+}
+{% endschema %}

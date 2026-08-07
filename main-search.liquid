@@ -1,0 +1,14 @@
+<article class="section">
+  <div class="wrap" style="max-width:720px">
+    <p class="eyebrow">{{ article.published_at | date: '%B %d, %Y' }}</p>
+    <h1 class="h2">{{ article.title }}</h1>
+    {%- if article.image -%}
+      <div class="hero__media" style="margin-top:28px;aspect-ratio:16/9"><img src="{{ article.image | image_url: width: 1400 }}" alt="{{ article.title | escape }}"></div>
+    {%- endif -%}
+    <div class="rte lede" style="max-width:none;margin-top:28px">{{ article.content }}</div>
+  </div>
+</article>
+
+{% schema %}
+{ "name": "Article" }
+{% endschema %}

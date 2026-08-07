@@ -1,0 +1,25 @@
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="{{ routes.root_url }}">{{ shop.name }}</a>
+    <nav class="nav">
+      <a href="{{ routes.all_products_collection_url }}">Shop</a>
+      <a href="{{ routes.collections_url }}">Collections</a>
+      <a href="{{ routes.search_url }}">Search</a>
+      {%- if section.settings.about_page != blank -%}
+        <a href="{{ section.settings.about_page }}">About</a>
+      {%- endif -%}
+    </nav>
+    <button class="cart-btn" type="button" data-cart-open>
+      Cart <span class="cart-count" data-cart-count>{{ cart.item_count }}</span>
+    </button>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "url", "id": "about_page", "label": "About link" }
+  ]
+}
+{% endschema %}
